@@ -512,7 +512,9 @@ else if dir_conflict
     act_aside := not (s2_ct_bull or s2_ct_bear)
 else if d1_inside and not d1_live_bull and not d1_live_bear
     act_aside := d2_inside or not (dir_agree_bull or dir_agree_bear)
-else if (dir_agree_bull and ((d1_fb and d2_if_b) or (d1_if_b and d2_fb))) or (dir_agree_bear and ((d1_fs and d2_if_s) or (d1_if_s and d2_fs)))
+// Matches ACT v1.0.1: one Direction break failing against the trend while the
+// other holds, or both failing, stands aside.
+else if (dir_agree_bull and ((d1_fb and (d2_if_b or d2_fb)) or (d1_if_b and d2_fb))) or (dir_agree_bear and ((d1_fs and (d2_if_s or d2_fs)) or (d1_if_s and d2_fs)))
     act_aside := true
 else
     act_aside := not (dir_agree_bull or dir_agree_bear)
